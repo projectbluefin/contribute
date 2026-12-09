@@ -115,6 +115,6 @@ pyyaml==6.0.4 \
     --hash=sha256:f617e4e5c619fef5284335b24e3af3a77ce08dc5c389ff4b25033bb2749032b7
     # via pre-commit
 virtualenv==21.17.1 \
-    --hash=sha256:3556e39823d66ebc10ee1bb9e946613b4cec6d0ebc9ee1faa094c266cdeb0143 \
-    --hash=sha256:8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144
+    --hash=sha256:0be32e2cdd137f3691eba6c7fd830f3dfc9fd73418c1c0e893c18560790e22b3 \
+    --hash=sha256:e8a04a0e78bd20b30d4c240c7b67fdb763f3d0bb84bb6cf845666d47784e7754
     # via pre-commit
