@@ -1152,6 +1152,7 @@ launch_once() {
     # goes to the state volume instead of beside the token.
     --env HIVE_RELAY_PID_FILE=/home/hive/.local/state/hive/contributor-relay.pid
     --env HIVE_HUBS_SEEN_FILE=/home/hive/.local/state/hive/hubs-seen.json
+    --env HIVE_RELAY_STATUS_FILE=/home/hive/.local/state/hive/relay-status.json
     --env "AGENT_BACKEND=${BACKEND}"
     --env "HIVE_CONTAINER_NAME=${name}"
     --env HIVE_CONTAINER_RUNTIME=podman
