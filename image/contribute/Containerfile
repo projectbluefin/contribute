@@ -19,9 +19,9 @@ ARG FSDK_BUILDER_IMAGE=ghcr.io/projectbluefin/lab-runner:26.08@sha256:924a0c4963
 # fast beats shipping an image that cannot say what is inside it.
 ARG HIVE_COMMIT=
 # renovate: datasource=github-releases depName=can1357/oh-my-pi
-ARG OMP_VERSION=19.5.1
-ARG OMP_X86_64_SHA256=c87d455208e2bb0787f5ede29384272aff0b1be833fe303cc53c0d494a893148
-ARG OMP_AARCH64_SHA256=0ef2dd64f3e450be8bd8afaec574779296d7c38abff2cb43c393d434d6332dda
+ARG OMP_VERSION=19.6.0
+ARG OMP_X86_64_SHA256=7e2a5ce837f9924b7f7f3fbd5f74577fdccf08f97e42876d4481472e27c26d7c
+ARG OMP_AARCH64_SHA256=dbb26b44da4a7ac87ce24fd83df46da4b735a43a9c873782c2fda9b29fb33172
 # renovate: datasource=node-version depName=node
 ARG NODE_VERSION=24.24.0
 ARG NODE_X86_64_SHA256=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
