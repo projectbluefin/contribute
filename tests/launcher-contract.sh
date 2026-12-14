@@ -402,6 +402,7 @@ EOF
   assert_contains "$run_cmd" "/config:/home/hive/.config/hive:ro,z" "staged registration directory mounted read-only"
   assert_not_contains "$run_cmd" "--volume $fake_home/.config/hive" "the host Hive directory is never mounted"
   assert_contains "$run_cmd" "--env HIVE_RELAY_PID_FILE=/home/hive/.local/state/hive/contributor-relay.pid" "relay bookkeeping kept out of the credential directory"
+  assert_contains "$run_cmd" "--env HIVE_RELAY_STATUS_FILE=/home/hive/.local/state/hive/relay-status.json" "relay status file kept out of the credential directory"
   cmp -s "$scratch/staged.env" "$fake_home/.config/hive/contributor.env" ||
     fail "the worker was not handed an exact copy of the registration"
   [[ -z "$(ls -A "$XDG_RUNTIME_DIR/hive-contribute")" ]] ||
