@@ -24,7 +24,8 @@ Keep this repository focused: it ships the `hive-contribute` appliance.
   implements only its assigned scope.
 
 The interactive commands run the image runtime in the foreground of the
-terminal that launched them, and Ctrl-C stops them. Detached contributor
+terminal that launched them, and the user stops them from that terminal
+(`Ctrl-b C-c` while attached, `Ctrl-C` once detached). Detached contributor
 containers are not supported. No launch path may
 background a container run — no `nohup`, no unlabeled `podman run -d`,
 and no job that silently outlives the terminal.

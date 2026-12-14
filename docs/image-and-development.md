@@ -40,7 +40,7 @@ To run that build instead of the published image, set
 `image: localhost/hive/contribute:dev` in the configuration file — or in a copy
 of it selected with `HIVE_CONTRIBUTE_CONFIG` — and run `just contribute`.
 Interactive runs use unique container names, target-specific persistent volumes,
-remain foreground, and stop with `Ctrl-C`.
+remain foreground, and stop with `Ctrl-b C-c` while attached (`Ctrl-C` once detached).
 
 ## Validation
 

@@ -8,7 +8,7 @@
 # launcher owns exactly three things: the isolation boundary, the credentials
 # that cross it, and the one configuration file below.
 #
-#   hive-contribute            launch the worker (foreground; Ctrl-C stops it)
+#   hive-contribute            launch the worker (foreground; stop with Ctrl-b C-c attached / Ctrl-C detached)
 #   hive-contribute hives      pick which hives to contribute to (interactive)
 #   hive-contribute switch     pick which hive the worker asks first
 #   hive-contribute doctor     read-only preflight; starts no agent
