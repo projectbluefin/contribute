@@ -9,7 +9,7 @@ The Hive runtime inside is tracked directly from upstream's `v5` branch and is *
 ## Workflow
 
 ```bash
-# Run the worker in the foreground (Ctrl-C stops it)
+# Run the worker in the foreground (stop: Ctrl-b C-c attached, Ctrl-C detached)
 hive-contribute
 
 # Or through just from a checkout
@@ -46,7 +46,7 @@ The launcher is `bin/hive-contribute`:
 
 | Command | Description |
 |---|---|
-| `hive-contribute` / `hive-contribute run` | Launch the worker in the foreground (Ctrl-C stops it) |
+| `hive-contribute` / `hive-contribute run` | Launch the worker in the foreground (stop: `Ctrl-b C-c` attached, `Ctrl-C` detached) |
 | `hive-contribute hives` | Pick which hives to contribute to (interactive; applies to a running worker immediately) |
 | `hive-contribute switch [name]` | Pick which followed hive the worker asks first (applies immediately) |
 | `hive-contribute doctor` | Read-only preflight diagnostics; starts no agent |
@@ -117,7 +117,7 @@ Every worker invocation runs inside an isolated container:
 - **libkrun microVM preferred**: When Podman, `krun`, and `/dev/kvm` are available, the launcher starts a hardware-isolated KVM microVM (`podman run --runtime=krun`). When KVM is unavailable, it runs standard Podman containers.
 - **Read-only credential mount**: Each worker gets a private copy of Hive's `0600` registration in a launcher-owned directory under `$XDG_RUNTIME_DIR`, mounted read-only at `/home/hive/.config/hive`. `hive-contribute hives` and `switch` replace that copy and signal the worker, whose relay reloads its hive list; the copy is removed when the worker stops. In WSL2 environments, keep the registration on the Linux filesystem rather than a `/mnt/c` mount to preserve the `0600` permission mode.
 - **No host home mount**: The user's host `$HOME` is never mounted. The container runs as unprivileged user `hive` (uid/gid 65532) with its own isolated home volume.
-- **Foreground attach**: The container remains attached to the terminal in the foreground. Detached runs are unsupported; Ctrl-C stops the invocation cleanly.
+- **Foreground attach**: The container remains attached to the terminal in the foreground. Detached runs are unsupported; while attached, `Ctrl-b C-c` ends the session and stops the invocation (bare `^C` belongs to OMP), and after a tmux detach `Ctrl-C` stops it.
 
 ## Credential Model
 

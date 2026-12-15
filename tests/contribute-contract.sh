@@ -157,6 +157,16 @@ if grep -qF 'xterm-direct' "$entry" || grep -qF 'tmux-direct' image/tmux.conf; t
   fail "contributor must not reintroduce direct-color TERM entries"
 fi
 grep -qF 'set -g set-titles-string "hive-contribute - #{pane_title}"' image/tmux.conf || fail "contributor terminal title must identify contribute mode"
+# Stop chord while attached (#707). Bare ^C reaches the OMP pane (clear prompt /
+# second-press quit), never PID 1, so an attached user needs a tmux chord:
+# prefix C-c kills the session and the entrypoint treats that as stop. The
+# binding must stay in the prefix table — a root-table (-n) C-c would steal
+# bare ^C from OMP and from any pane process expecting SIGINT.
+grep -qF 'bind-key C-c kill-session -t contributor' image/tmux.conf ||
+  fail "tmux.conf must bind prefix Ctrl-C to kill-session so an attached user can stop the worker"
+if grep -qE '^ *bind-key +-n +C-c( |$)' image/tmux.conf; then
+  fail "tmux.conf must not bind bare Ctrl-C in the root table; ^C belongs to the pane while attached"
+fi
 
 # Attended terminal attach behavior in entrypoint
 # shellcheck disable=SC2016 # the entrypoint source is matched literally, not expanded

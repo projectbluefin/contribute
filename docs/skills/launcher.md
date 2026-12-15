@@ -85,7 +85,7 @@ Container names include an instance slug derived from the hub URL and a per-proc
 Persistent OMP homes are target-specific based on the hub hash.
 
 Every interactive container stays attached to its launching terminal in the foreground.
-Detached containers are not supported. Ctrl-C stops only that invocation.
+Detached containers are not supported. Stop with `Ctrl-b C-c` while attached (`Ctrl-C` once detached); that ends only that invocation.
 Before launch, mutable image tags are refreshed. A local cached copy is used with a warning
 if registry connectivity fails.
 
