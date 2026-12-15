@@ -105,7 +105,7 @@ jobs:
           }
           stalled=0
           check() {
-            local name="$1" arg="$2" latest="$3" branch="$4" current open carries
+            local name="$1" arg="$2" latest="$3" branch="$4" current open carries digest_arg stale
             current="$(pinned "$arg")"
             [ "$current" = "$latest" ] && { echo "✓ ${name} ${current} is current"; return 0; }
             # An OPEN PULL REQUEST CARRYING THE LATEST RELEASE. Each weaker
@@ -119,6 +119,22 @@ jobs:
             # ever printed — reporting nothing, and skipping every later pin.
             carries="$(pin_on "$branch" "$arg" || true)"
             if [ "$open" -gt 0 ] && [ "$carries" = "$latest" ]; then
+              # A version delivered WITHOUT its digests is not in flight, it is
+              # stuck: the image build verifies every binary against the pinned
+              # digest, so such a branch is red for as long as it exists and no
+              # amount of waiting lands it. Reported as in-flight, it would turn
+              # this guard green while nothing ships — which is the failure mode
+              # the guard exists to catch, wearing a different hat.
+              stale=""
+              for digest_arg in "${arg%_VERSION}_X86_64_SHA256" "${arg%_VERSION}_AARCH64_SHA256"; do
+                [ "$(pin_on "$branch" "$digest_arg" || true)" = "$(pinned "$digest_arg")" ] &&
+                  stale="${stale} ${digest_arg}"
+              done
+              if [ -n "$stale" ]; then
+                echo "✗ ${name} ${current} -> ${latest}: ${branch} carries the version without its digests (${stale# } still at ${current}); that pull request cannot go green" >&2
+                stalled=1
+                return 0
+              fi
               echo "… ${name} ${current} -> ${latest} in flight, pull request open on ${branch}"
               return 0
             fi

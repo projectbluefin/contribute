@@ -223,3 +223,18 @@ test("post-upgrade pin synchronizers are handed a GitHub token", async () => {
 		);
 	}
 });
+
+test("the delivery guard requires an in-flight branch to move its digests too", async () => {
+	// The guard accepted an in-flight branch on the version ARG alone, so a
+	// branch carrying the new version beside the previous release's digests
+	// reported as delivered — green every day over a pull request that can
+	// never pass the image build's digest check. See #664.
+	assert.ok(
+		workflow.includes("${arg%_VERSION}_X86_64_SHA256") && workflow.includes("${arg%_VERSION}_AARCH64_SHA256"),
+		"the delivery guard never compares the branch's digest ARGs against main, so a version-only bump reads as in flight",
+	);
+	assert.ok(
+		workflow.includes("carries the version without its digests"),
+		"the delivery guard has no diagnostic for a version bump whose digests stayed behind",
+	);
+});
